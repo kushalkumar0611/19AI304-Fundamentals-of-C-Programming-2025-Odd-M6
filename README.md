@@ -8,7 +8,7 @@
 | Input | Output                                       |
 |-------|----------------------------------------------|
 | 1     | 101.25&nbsp;&nbsp;201.50&nbsp;&nbsp;301.75&nbsp;&nbsp;402.00&nbsp;&nbsp;502.75 |
-# Date : 
+# Date : 13-12-2026
 # Aim:
 To develop a C program using the static storage class in a function with a parameter and without a return value to display the required output.
 # Algorithm:
@@ -33,7 +33,27 @@ To develop a C program using the static storage class in a function with a param
 ### Step 8:
   Stop
 # Program:
+```
+#include <stdio.h>
+void display(int n){
+    static float value = 1.0;
+    int i;
+    for (i = 1; i <= 5; i++){
+        value = value + 100.25;
+        printf("%.2f  ", value);
+    }
+}
+int main(){
+    int n;
+    scanf("%d", &n);
+    display(n);
+    return 0;
+}
+```
+
 # Output:
+<img width="1062" height="401" alt="Screenshot 2026-12-13 111135" src="https://github.com/user-attachments/assets/2d43571a-4f31-4719-bc39-ba4c402e12e0" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -79,7 +99,52 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 11:
   Stop
 # Program:
+```
+#include <stdio.h>
+// functions
+int add(int a, int b) { return a + b; }
+int sub(int a, int b) { return a - b; }
+int mul(int a, int b) { return a * b; }
+int divi(int a, int b)
+{
+    if(b == 0)
+    {
+        printf("Cannot divide by zero!\n");
+        return 0;
+    }
+    return a / b;
+}
+int main()
+{
+    int x, y, choice, result;
+    int (*fp)(int, int);
+    printf("Enter two numbers: ");
+    scanf("%d %d", &x, &y);
+    printf("\n1. Add");
+    printf("\n2. Subtract");
+    printf("\n3. Multiply");
+    printf("\n4. Divide");
+    printf("\nEnter your choice: ");
+    scanf("%d", &choice);
+
+    if(choice == 1) fp = add;
+    else if(choice == 2) fp = sub;
+    else if(choice == 3) fp = mul;
+    else if(choice == 4) fp = divi;
+    else
+    {
+        printf("Invalid choice");
+        return 0;
+    }
+    result = fp(x, y);   
+    printf("\nResult = %d\n", result);
+    return 0;
+}
+```
+
 # Output:
+<img width="1047" height="432" alt="Screenshot 2026-12-13 111241" src="https://github.com/user-attachments/assets/9b2ab54f-52f9-45e2-9e9f-c101521650f9" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -123,7 +188,56 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 10:
   Stop
 # Program:
+```
+#include <stdio.h>
+struct Employee {
+    int employeeID;
+    char name[50];
+    float salary;
+};
+int main() {
+    struct Employee employee1, employee2, employee3;
+    printf("Input details for Employee 1:\n");
+    printf("Employee ID: ");
+    scanf("%d", &employee1.employeeID);
+    printf("Name: ");
+    scanf("%s", employee1.name); 
+    printf("Salary: ");
+    scanf("%f", &employee1.salary);
+    printf("\nInput details for Employee 2:\n");
+    printf("Employee ID: ");
+    scanf("%d", &employee2.employeeID);
+    printf("Name: ");
+    scanf("%s", employee2.name);
+    printf("Salary: ");
+    scanf("%f", &employee2.salary);
+    printf("\nInput details for Employee 3:\n");
+    printf("Employee ID: ");
+    scanf("%d", &employee3.employeeID);
+    printf("Name: ");
+    scanf("%s", employee3.name);
+    printf("Salary: ");
+    scanf("%f", &employee3.salary);
+    struct Employee highestSalaryEmployee;
+    if (employee1.salary >= employee2.salary && employee1.salary >= employee3.salary) {
+        highestSalaryEmployee = employee1;
+    } else if (employee2.salary >= employee1.salary && employee2.salary >= employee3.salary) {
+        highestSalaryEmployee = employee2;
+    } else {
+        highestSalaryEmployee = employee3;
+    }
+    printf("\nEmployee with Highest Salary:\n");
+    printf("Employee ID: %d\n", highestSalaryEmployee.employeeID);
+    printf("Name: %s\n", highestSalaryEmployee.name);
+    printf("Salary: %.2f\n", highestSalaryEmployee.salary);
+
+    return 0;
+}
+```
+
 # Output:
+<img width="1061" height="430" alt="Screenshot 2026-12-13 111319" src="https://github.com/user-attachments/assets/ca5e9273-5442-46e8-ab5d-216eb7fcab48" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -166,7 +280,34 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 9:
   Stop
 # Program:
+```
+#include <stdio.h>
+struct Person
+{
+    int birthYear;
+    int currentYear;
+    int age;
+};
+// function to calculate age
+void calcAge(struct Person *p)
+{
+    p->age = p->currentYear - p->birthYear;
+}
+int main()
+{
+    struct Person p;
+    printf("Enter Birth Year: ");
+    scanf("%d", &p.birthYear);
+    printf("Enter Current Year: ");
+    scanf("%d", &p.currentYear);
+    calcAge(&p);   // passing structure as reference
+    printf("\nPresent Age = %d\n", p.age);\
+    return 0;
+}
+```
 # Output:
+<img width="1050" height="427" alt="Screenshot 2026-12-13 111401" src="https://github.com/user-attachments/assets/e206ce70-92b6-42a5-aa12-fc784f3ef9f7" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -202,7 +343,30 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 10:
   Stop
 # Program:
+```
+#include <stdio.h>
+union Data
+{
+    int num;
+    char ch;
+};
+int main()
+{
+    union Data u;        // union variable
+    union Data *ptr;     // pointer to union
+    ptr = &u;            // assign address
+    printf("Enter an integer value: ");
+    scanf("%d", &ptr->num);   // store value using pointer
+    printf("\nAccessing through pointer:\n");
+    printf("Integer value = %d\n", ptr->num);
+    printf("Character value = %c\n", ptr->ch);
+    return 0;
+}
+```
+
 # Output:
+<img width="1066" height="452" alt="Screenshot 2026-12-13 111443" src="https://github.com/user-attachments/assets/9691a876-8397-48a4-bc60-0797b3fd0142" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
